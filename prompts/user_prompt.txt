@@ -1,0 +1,12 @@
+Analyze the following clinical documents and generate a complete, structured discharge summary in valid JSON format.
+
+DOCUMENT CORPUS:
+{document_corpus}
+
+INSTRUCTIONS:
+1. Read all documents carefully in the order provided (discharge_card and admission_notes are most authoritative).
+2. Extract every field defined in the schema. Do not skip fields.
+3. For generated_discharge_summary, write a clear, professional clinical narrative (3-5 sentences) summarizing the patient's stay.
+4. Cross-reference medications across all documents — flag any discrepancies in your validation.conflicts array.
+5. If a medication appears in any document with "stop", "discontinued", "held", "suspended", or "halted" near its name (within 40 words), flag it as a STOP_ORDER_CONFLICT if it also appears as an active medication.
+6. Return ONLY the JSON object. Begin your response with {{ and end with }}.

@@ -1,0 +1,51 @@
+{
+  "patient_name": "string",
+  "patient_id": "string",
+  "doctor_name": "string",
+  "hospital_name": "string",
+  "admission_date": "YYYY-MM-DD or NOT_FOUND",
+  "discharge_date": "YYYY-MM-DD or NOT_FOUND",
+  "diagnosis": ["string"],
+  "procedures": ["string"],
+  "medications": [
+    {
+      "medicine_name": "string",
+      "dosage": "string",
+      "frequency": "string",
+      "duration": "string"
+    }
+  ],
+  "lab_summary": "string",
+  "treatment_summary": "string",
+  "hospital_course": "string",
+  "discharge_condition": "string",
+  "follow_up_instructions": "string",
+  "generated_discharge_summary": "string",
+  "validation": {
+    "confidence_score": "float between 0.0 and 1.0",
+    "requires_review": "boolean",
+    "conflicts": [
+      {
+        "field": "string",
+        "severity": "HIGH | MEDIUM | LOW",
+        "rule": "string",
+        "source": "string",
+        "message": "string",
+        "confidence_impact": "negative float"
+      }
+    ],
+    "warnings": ["string"]
+  },
+  "meta": {
+    "job_id": "string",
+    "model_used": "string",
+    "provider": "groq | google",
+    "processing_time_ms": "integer",
+    "tokens_used": {
+      "input": "integer",
+      "output": "integer"
+    },
+    "retry_count": "integer",
+    "compliance_gate": "signed | mock"
+  }
+}
